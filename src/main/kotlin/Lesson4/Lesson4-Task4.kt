@@ -2,10 +2,11 @@ package org.example.Lesson4
 
 fun main() {
     val day = 5
-    val isArmsDay = day % 2 != 0
-    val isAbdominalDay = day % 2 != 0
-    val isLegsDay = day % 2 == 0
-    val isBackDay = day % 2 == 0
+    val isEven = day % 2 == 0
+    val isArmsDay = !isEven
+    val isAbdominalDay = !isEven
+    val isLegsDay = isEven
+    val isBackDay = isEven
 
     println(
         "Hand exercises: $isArmsDay\n" +
