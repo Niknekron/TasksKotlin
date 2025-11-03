@@ -6,7 +6,7 @@ fun main() {
     val userNumber2 = readln().toInt()
     val winNumber1: Int = 7
     val winNumber2: Int = 19
-    val result = if (userNumber1 == winNumber1 && userNumber2 == winNumber2) {
+    if (userNumber1 == winNumber1 && userNumber2 == winNumber2) {
         println("Congratulations! You are won the grand prize!")
     } else if (userNumber2 == winNumber2 && userNumber1 == winNumber1) {
         println("Congratulations! You are won the grand prize!")
