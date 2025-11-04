@@ -1,11 +1,9 @@
 package org.example.Lesson5
 
-import kotlin.random.Random
-
 fun main() {
-    val winNumber1 = Random.nextInt(0, 43)
-    val winNumber2 = Random.nextInt(0, 43)
-    val winNumber3 = Random.nextInt(0,43)
+    val winNumber1 = (0..42).random()
+    val winNumber2 = (0..42).random()
+    val winNumber3 = (0..42).random()
     println("Enter three numbers from 0 to 42")
     val userNumber1 = readln().toInt()
     val userNumber2 = readln().toInt()
