@@ -1,9 +1,12 @@
 package org.example.Lesson5
 
+const val MIN_NUMBER = 0
+const val MAX_NUMBER = 42
+
 fun main() {
-    val winNumber1 = (0..42).random()
-    val winNumber2 = (0..42).random()
-    val winNumber3 = (0..42).random()
+    val winNumber1 = (MIN_NUMBER..MAX_NUMBER).random()
+    val winNumber2 = (MIN_NUMBER..MAX_NUMBER).random()
+    val winNumber3 = (MIN_NUMBER..MAX_NUMBER).random()
     println("Enter three numbers from 0 to 42")
     val userNumber1 = readln().toInt()
     val userNumber2 = readln().toInt()
