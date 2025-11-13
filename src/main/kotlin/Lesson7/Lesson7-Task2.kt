@@ -4,7 +4,7 @@ fun main() {
     var codeFromSms = (1000..9999).random()
     println("Your authorization code is $codeFromSms")
     var enteredCode: Int
-    while (true) {
+    do {
         println("Enter the code:")
         enteredCode = readln().toInt()
         if (enteredCode == codeFromSms) {
@@ -15,5 +15,5 @@ fun main() {
             codeFromSms = (1000..9999).random()
             println("You new code is - $codeFromSms ")
         }
+        } while(true)
     }
-}
