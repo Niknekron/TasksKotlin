@@ -1,10 +1,12 @@
 package org.example.Lesson7
 
+const val MINIMUM_SYMBOLS: Int = 6
+
 fun main() {
-    println("Please create the number of characters to create a password. Minimum 6 characters ")
+    println("Please create the number of characters to create a password. Minimum $MINIMUM_SYMBOLS characters ")
     val numbersOfSymbol = readln().toInt()
-    if (numbersOfSymbol < 6) {
-        println("Please enter a password of 6 characters or more!")
+    if (numbersOfSymbol < MINIMUM_SYMBOLS) {
+        println("Please enter a password of $MINIMUM_SYMBOLS characters or more!")
     }
     val capitalLetters = 'A'..'Z'
     val lowercaseLetters = 'a'..'z'
