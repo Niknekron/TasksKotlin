@@ -8,8 +8,5 @@ fun main() {
     for (view in arrayNumberOfViewings) {
         total += view
     }
-println("Total views per week: $total")
-
-    /*Alternativity^
-    println(arrayNumberOfViewings.sum())*/
+    println(arrayNumberOfViewings.sum())
 }
