@@ -6,6 +6,6 @@ fun main() {
     println("The recipe contains the following ingredients: ${listOfIngredient.joinToString(",")}")
 
     println("nlistOfIngredient")
-    for (ingedient in listOfIngredient)
-        println(ingedient)
+    for (ingredient in listOfIngredient)
+        println(ingredient)
 }
