@@ -10,7 +10,7 @@ fun main() {
 
     val uniqueSorted = allIngredients.toSet().sorted()
 
-    val prepared =uniqueSorted.toMutableList()
+    val prepared = uniqueSorted.toMutableList()
     if (prepared.isNotEmpty()) {
         prepared[0] = prepared[0].replaceFirstChar { it.uppercase() }
     }
