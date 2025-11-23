@@ -1,5 +1,7 @@
 package org.example.Lesson10
 
+const val minimumNumberOfCharacters = 4
+
 fun main() {
     println("Enter the login:")
     val loginOfAccount = readln()
@@ -15,5 +17,5 @@ fun main() {
 }
 
 fun isValidCredintials(loginOfAccount: String, passwordOfAccount: String): Boolean {
-    return loginOfAccount.length >= 4 && passwordOfAccount.length >= 4
+    return loginOfAccount.length >= minimumNumberOfCharacters && passwordOfAccount.length >= minimumNumberOfCharacters
 }
