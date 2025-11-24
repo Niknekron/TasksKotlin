@@ -1,7 +1,7 @@
 package org.example.Lesson10
 
-const val login = "qwerty"
-const val password = "123456!qwerty"
+const val LOGIN = "qwerty"
+const val PASSWORD = "123456!qwerty"
 object shoppingCart {
     val productList = listOf<String>("Apple", "Tomato", "Potato", "Green")
 }
@@ -27,11 +27,22 @@ fun main() {
 fun authorization (): String? {
     val inputLogin = readln()
     val inputPassword = readln()
-    if (inputLogin == login && inputPassword == password) {
-        return "ACCESS_TOKEN_123"
+    if (inputLogin == LOGIN && inputPassword == PASSWORD) {
+        return generateToken()
     } else {
         return null
     }
+}
+
+fun generateToken(length: Int = 32): String {
+    val characterSet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    var getToken = ""
+
+    repeat(length) {
+        getToken += characterSet.random()
+    }
+
+    return getToken
 }
 
 fun getToken(token: String?): List<String>? {
