@@ -1,6 +1,6 @@
 package org.example.Lesson11.Task2
 
-class usersData2 (
+class UsersData2 (
     val id: Int,
     val login: String,
     var password: String,
