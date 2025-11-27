@@ -1,14 +1,14 @@
 package org.example.Lesson11.Task1
 
 fun main () {
-    val user1: usersData = usersData (
+    val user1: UsersData = UsersData (
         id = 89123,
         login = "GigaChad",
         password = "asd910!",
         email = "abc@test.ru",
     )
 
-    val user2: usersData = usersData (
+    val user2: UsersData = UsersData (
         id = 90563,
         login = "SupeMan",
         password = "ghsdfoo67!?",
