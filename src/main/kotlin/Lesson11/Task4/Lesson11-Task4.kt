@@ -1,6 +1,6 @@
 package org.example.Lesson11.Task4
 
-class RecipeCategories(
+class RecipeCategorie(
     val idCategory: Int,
     val title: String,
     val mainImageCategories: String,
@@ -13,14 +13,10 @@ class Recipe (
     var nameRecipe: String,
     var imageRecipe: String,
     var descriptionRecipe: String,
-    val ingredients:List<Ingredients>,
-    var numberOfServings: Int,
-    val title: String,
-    var isFavorite: Boolean,
-    val idCategory: Int,
+    val ingredients:List<Ingredient>,
 )
 
-class Ingredients (
+class Ingredient(
     val nameIngredient: String,
     val amountOfRecipe: String,
     val uniOfMeasurement: String,
