@@ -1,8 +1,10 @@
 package org.example.Lesson12
 
-class WeatherInfo(var daytimeTemperature: Int,
-                  var nightTemperature: Int,
-                  var presenceOfPrecipitation: Boolean,) {
+class WeatherInfo(
+    var daytimeTemperature: Int,
+    var nightTemperature: Int,
+    var presenceOfPrecipitation: Boolean,
+) {
 
     fun printInfo() {
         println("Day: $daytimeTemperature, Night: $nightTemperature, Rainy: $presenceOfPrecipitation")
@@ -10,6 +12,6 @@ class WeatherInfo(var daytimeTemperature: Int,
 }
 
 fun main() {
-    val day = WeatherInfo(32,15, presenceOfPrecipitation = false)
+    val day = WeatherInfo(32, 15, presenceOfPrecipitation = false)
     day.printInfo()
 }
