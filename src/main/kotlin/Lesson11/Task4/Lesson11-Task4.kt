@@ -5,7 +5,7 @@ class RecipeCategorie(
     val title: String,
     val mainImageCategories: String,
     var isFavorite: Boolean,
-
+    val recipes: List<Recipe>
 )
 
 class Recipe (
