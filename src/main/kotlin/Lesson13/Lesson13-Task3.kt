@@ -1,23 +1,22 @@
 package org.example.Lesson13
 
 class CompanyParameters(
-
-    val nameUsers: String,
+    val name: String,
     val numberPhone: Long,
     val companyName: String?,
 ) {
     fun companyPrint() {
         val companyPrint = companyName ?: "Not specified"
 
-        println("- Name: $nameUsers")
+        println("- Name: $name")
         println("- Phone: $numberPhone")
-        println("- Company; $companyName")
+        println("- Company; $companyPrint")
     }
 }
 
 fun main() {
     val phoneBook = listOf(
-        CompanyParameters("Pavel",1234567890, null),
+        CompanyParameters("Pavel", 1234567890, null),
         CompanyParameters("Dmitrii", 9876543210, "null"),
         CompanyParameters("Agent 007", 333444555, "Google"),
         CompanyParameters("Antony", 1000123945, null),
@@ -27,7 +26,6 @@ fun main() {
     println("Companies in phone book:")
 
     phoneBook
-        .map{ it.companyName }
-        .filter{ it != null }
+        .mapNotNull{ it.companyName }
         .forEach { println(it) }
 }
