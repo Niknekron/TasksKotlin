@@ -1,21 +1,21 @@
 package org.example.Lesson13
 
-class CompanyInformation(
-    val nameUsers: String,
+class OneUser (
+    val name: String,
     val numberPhone: Long,
     val companyName: String?,
 ) {
     fun companyPrint() {
         val companyPrint = companyName ?: "Not specified"
 
-        println("- Name: $nameUsers")
+        println("- Name: $name")
         println("- Phone: $numberPhone")
-        println("- Company; $companyName")
+        println("- Company: $companyPrint")
     }
 }
 
 fun main() {
-    val user = CompanyInformation(
+    val user = OneUser(
         "Nikita",
         375257610954,
         null,
