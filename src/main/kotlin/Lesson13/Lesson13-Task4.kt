@@ -1,14 +1,12 @@
 package org.example.Lesson13
 
 class ContactInformation(
-val name: String,
-val numberPhone: Long,
-val companyName: String?,
+    val name: String,
+    val numberPhone: Long,
+    val companyName: String?,
 ) {
-    fun companyPrint() {
+    fun printContact() {
         val companyPrint = companyName ?: "Not specified"
-
-
         println("- Name: $name")
         println("- Phone: $numberPhone")
         println("- Company; $companyPrint")
@@ -23,8 +21,6 @@ fun main() {
         val name = readln()
         if (name.lowercase() == "stop")
             break
-
-
         println("Enter the phone number:")
         val phoneInput = readln()
         val phone = phoneInput.toLongOrNull()
@@ -45,5 +41,5 @@ fun main() {
     }
 
     println("Phone Book:")
-    phoneBook.forEach { it.companyPrint() }
+    phoneBook.forEach { it.printContact() }
 }
