@@ -1,7 +1,7 @@
 package org.example.Lesson14
 
 open class BaseLiner(
-    val nameShip: String,
+    open val nameShip: String,
     val speed: Int = 25,
     val cargoCapacity: Int = 1000,
     val numberOfPassanger: Int = 3000,
@@ -20,9 +20,9 @@ open class BaseLiner(
 }
 
 class Icebreaker2(
-    name: String,
+    override val nameShip: String,
 ) : BaseLiner(
-    nameShip = name,
+    nameShip = nameShip,
     speed = 15,
     numberOfPassanger = 100,
     cargoCapacity = 5000,
@@ -37,8 +37,6 @@ class Icebreaker2(
         println("Loading method: stern gates.")
     }
 }
-
-
 class CargoShip2(
     name: String
 ) : BaseLiner(
