@@ -1,7 +1,7 @@
 package org.example.Lesson14.Task1
 
 open class CruiseLiner(
-    val nameShip: String,
+    open val nameShip: String,
     val speed: Int = 25,
     val cargoCapacity: Int = 1000,
     val numberOfPassanger: Int = 3000,
@@ -16,9 +16,9 @@ open class CruiseLiner(
 }
 
 class Icebreaker(
-    name: String
+    override val nameShip: String
 ) : CruiseLiner(
-    nameShip = name,
+    nameShip = nameShip,
     speed = 15,
     numberOfPassanger = 100,
     cargoCapacity = 5000,
@@ -26,10 +26,10 @@ class Icebreaker(
 )
 
 class CargoShip(
-    name: String
+   override val nameShip: String
 ) : CruiseLiner(
-    nameShip = name,
-    18,
+    nameShip = nameShip,
+    speed = 18,
     numberOfPassanger = 50,
     cargoCapacity = 20000,
     abilityToChopIce = false,
