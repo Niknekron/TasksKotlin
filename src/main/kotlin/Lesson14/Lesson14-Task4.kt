@@ -16,15 +16,14 @@ class Planet(
     name: String,
     hasAtmosphere: Boolean,
     isSuitableForLanding: Boolean,
-    val satellite: List<Satellite>
+    val satellites: List<Satellite>
 ) : CelestialBody(name, hasAtmosphere, isSuitableForLanding) {
 
     fun printInfo() {
         println("Planet: $name")
-
         println("Satellites:")
-        for (sat in satellite) {
-            println("- ${sat.name}")
+        satellites.forEach {
+            println(it)
         }
     }
 }
@@ -33,20 +32,20 @@ fun main() {
     val moon1 = Satellite(
         name = "Luna",
         hasAtmosphere = false,
-        isSuitableForLanding = false
+        isSuitableForLanding = false,
     )
 
     val moon2 = Satellite(
         name = "Selena",
         hasAtmosphere = false,
-        isSuitableForLanding = true
+        isSuitableForLanding = true,
     )
 
     val earth = Planet(
         name = "Earth",
         hasAtmosphere = true,
         isSuitableForLanding = true,
-        satellite = listOf(moon1, moon2)
+        satellites = listOf(moon1, moon2),
     )
     earth.printInfo()
 }
