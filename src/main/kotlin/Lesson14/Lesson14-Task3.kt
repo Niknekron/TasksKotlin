@@ -44,10 +44,10 @@ fun main() {
         Rectangle(COLOR_WHITE, 10.0, 2.0)
     )
     val sumPerimeterBlack = figures
-        .filter { it.color == "black" }
+        .filter { it.color == COLOR_BLACK }
         .sumOf { it.perimetr() }
     val sumAreaWhite = figures
-        .filter { it.color == "white" }
+        .filter { it.color == COLOR_WHITE }
         .sumOf { it.area() }
     println("Sum of perimeters of black figures: $sumPerimeterBlack")
     println("Sum of areas of white figures: $sumAreaWhite")
