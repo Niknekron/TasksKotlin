@@ -1,7 +1,7 @@
 package org.example.Lesson14
 
-import java.awt.Color
-
+const val COLOR_BLACK = "black"
+const val COLOR_WHITE = "white"
 abstract class Figure(
     val color: String,
 ) {
@@ -38,10 +38,10 @@ class Rectangle(
 
 fun main() {
     val figures = listOf(
-        Circle("black", 5.0),
-        Circle("white", 3.0),
-        Rectangle("black", 4.0, 6.0),
-        Rectangle("white", 10.0, 2.0)
+        Circle(COLOR_BLACK, 5.0),
+        Circle(COLOR_WHITE, 3.0),
+        Rectangle(COLOR_BLACK, 4.0, 6.0),
+        Rectangle(COLOR_WHITE, 10.0, 2.0)
     )
     val sumPerimeterBlack = figures
         .filter { it.color == "black" }
