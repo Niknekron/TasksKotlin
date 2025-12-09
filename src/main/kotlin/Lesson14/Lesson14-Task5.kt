@@ -13,10 +13,9 @@ class ChildMessage(
     val parentId: Int,
 ) : Message(id, author, text)
 
-class Chat() {
+class Chat {
     private val messages = mutableListOf<Message>()
     private var nextId = 1
-
 
     fun addMessage(text: String, author: String): Int {
         val msg = Message(
@@ -28,7 +27,7 @@ class Chat() {
         return msg.id
     }
 
-    fun addThreadMessages(parentId: Int, text: String, author: String): Int {
+    fun addThreadMessage(parentId: Int, text: String, author: String): Int {
         val parentExists = messages.any { it.id == parentId }
         if (!parentExists) {
             println("Parent message with id = $parentId not found, reply is ignored")
@@ -46,19 +45,17 @@ class Chat() {
     }
 
     fun printChat() {
-        val parents = messages.filter { it !is ChildMessage }
-
-        for (parent in parents) {
-            printSingleMessage(parent, identLevel = 0)
-
-
-            val children = messages.filter { msg ->
-                msg is ChildMessage && msg.parentId == parent.id
+        val grouped = messages.groupBy { msg ->
+            when (msg) {
+                is ChildMessage -> msg.parentId
+                else -> msg.id
             }
+        }
 
-            children.forEach { child ->
-                printSingleMessage(child, identLevel = 1)
-            }
+        for ((parentId,msgs) in grouped) {
+            val parent = msgs.find { it !is ChildMessage } ?: continue
+
+            printSingleMessage(parent, identLevel = 1)
         }
     }
 
@@ -66,17 +63,17 @@ class Chat() {
         val indent = "\t".repeat(identLevel)
         println("${indent}[${message.id}] [${message.author}] ${message.text}")
     }
+}
 
-    fun main() {
-        val chat = Chat()
+fun main() {
+    val chat = Chat()
 
-        val id1 = chat.addMessage("Всем привет", "Alice")
-        val id2 = chat.addMessage("Кто пойдёт играть?", "Bob")
+    val id1 = chat.addMessage("Всем привет", "Alice")
+    val id2 = chat.addMessage("Кто пойдёт играть?", "Bob")
 
-        chat.addThreadMessages(id1, "Привет, Alice!", "Charlie")
-        chat.addThreadMessages(id1, "Как дела?", "Dave")
-        chat.addThreadMessages(id2, "Я в деле", "Eve")
+    chat.addThreadMessage(id1, "Привет, Alice!", "Charlie")
+    chat.addThreadMessage(id1, "Как дела?", "Dave")
+    chat.addThreadMessage(id2, "Я в деле", "Eve")
 
-        chat.printChat()
-    }
+    chat.printChat()
 }
