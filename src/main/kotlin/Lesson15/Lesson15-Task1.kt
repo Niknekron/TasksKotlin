@@ -1,26 +1,26 @@
 package org.example.Lesson15
 
-interface Swimmabble {
+interface Swimmable {
     fun swim()
 }
 
-interface Flyable{
+interface Flyable {
     fun fly()
 }
 
-class CrucianCarp: Swimmabble {
+class CrucianCarp : Swimmable {
     override fun swim() {
         println("The crucian carp is swimming in the water")
     }
 }
 
-class Seagull: Flyable{
+class Seagull : Flyable {
     override fun fly() {
         println("A seagull is flying in the sky")
     }
 }
 
-class Duck: Swimmabble, Flyable {
+class Duck : Swimmable, Flyable {
     override fun fly() {
         println("A duck flies over the lake")
     }
