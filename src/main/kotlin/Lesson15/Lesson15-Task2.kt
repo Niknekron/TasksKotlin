@@ -21,6 +21,10 @@ class WeatherServer {
             is PrecipitationAmount -> {
                 println("Send precipitation: ${stats.millimeters} mm")
             }
+
+            else -> {
+                println("Unknown weather data types: ${stats::class.simpleName}")
+            }
         }
     }
 }
