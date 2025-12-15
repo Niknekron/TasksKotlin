@@ -6,18 +6,40 @@ interface Movable {
 
 interface PassengerTransport {
     val maxPassengers: Int
-    val currentPassengers: Int
+    var currentPassengers: Int
 
-    fun loadPassengers(count: Int)
-    fun unloadPassengers(count: Int)
+    fun loadPassengers(count: Int) {
+        val before = currentPassengers
+        currentPassengers = (currentPassengers + count).coerceAtMost(maxPassengers)
+        val loaded = currentPassengers - before
+        println("${this::class.simpleName}: loaded $loaded passenger(s) (current=$currentPassengers/$maxPassengers)")
+    }
+
+    fun unloadPassengers(count: Int) {
+        val before = currentPassengers
+        currentPassengers = (currentPassengers - count).coerceAtLeast(0)
+        val unloaded = before - currentPassengers
+        println("${this::class.simpleName}: unloaded passenger(s) (current=$currentPassengers/$maxPassengers/$unloaded)")
+    }
 }
 
 interface CargoTransport {
     val maxCargoTons: Int
-    val currentCargoTons: Int
+    var currentCargoTons: Int
 
-    fun loadCargo(tons: Int)
-    fun unloadCargo(tons: Int)
+    fun loadCargo(tons: Int) {
+        val before = currentCargoTons
+        currentCargoTons = (currentCargoTons + tons).coerceAtMost(maxCargoTons)
+        val loaded = currentCargoTons - before
+        println("${this::class.simpleName}: loaded $loaded ton(s) (current = $currentCargoTons/$maxCargoTons)")
+    }
+
+    fun unloadCargo(tons: Int) {
+        val before = currentCargoTons
+        currentCargoTons = (currentCargoTons - tons).coerceAtLeast(0)
+        val unloaded = before - currentCargoTons
+        println("${this::class.simpleName}: unloaded $unloaded ton(s) (current=$currentCargoTons/$maxCargoTons/$unloaded)")
+    }
 }
 
 class Car : Movable, PassengerTransport {
@@ -37,16 +59,6 @@ class Car : Movable, PassengerTransport {
         currentPassengers = newValue
         println("Car: loaded $count passengers (current = $currentPassengers)")
     }
-
-    override fun unloadPassengers(count: Int) {
-        val newValue = currentPassengers - count
-        if (newValue < 0) {
-            println("Car: cannot unload $count passengers (current = $currentPassengers)")
-            return
-        }
-        currentPassengers = newValue
-        println("Car: unloaded $count passengers (current = $currentPassengers)")
-    }
 }
 
 class Truck : Movable, PassengerTransport, CargoTransport {
@@ -59,46 +71,6 @@ class Truck : Movable, PassengerTransport, CargoTransport {
     override fun move() {
         println("Truck moves")
     }
-
-    override fun loadPassengers(count: Int) {
-        val newValue = currentPassengers + count
-        if (newValue > maxPassengers) {
-            println("Truck: cannot load $count passengers (max=$maxPassengers, current = $currentPassengers)")
-            return
-        }
-        currentPassengers = newValue
-        println("Truck: loaded $count passenger(s) (current=$currentPassengers)")
-    }
-
-    override fun unloadPassengers(count: Int) {
-        val newValue = currentPassengers - count
-        if (newValue < 0) {
-            println("Truck: unloaded $count passenger(s)(current=$currentPassengers)")
-            return
-        }
-        currentPassengers = newValue
-        println("Truck: unloaded $count passenger(s) (current=$currentPassengers)")
-    }
-
-    override fun loadCargo(tons: Int) {
-        val newValue = currentCargoTons + tons
-        if (newValue > maxCargoTons) {
-            println("Truck cannot load $tons tons (max=$maxCargoTons, current = $currentCargoTons)  ")
-            return
-        }
-        currentCargoTons = newValue
-        println("Truck: loaded $tons tons (current =$currentCargoTons)")
-    }
-
-    override fun unloadCargo(tons: Int) {
-        val newValue = currentCargoTons - tons
-        if (newValue < 0) {
-            println("Truck: cannot unload $tons (current=$currentCargoTons)  ")
-            return
-        }
-        currentCargoTons = newValue
-        println("Truck: unloaded $tons tons (current=$currentCargoTons)")
-    }
 }
 
 fun main() {
@@ -107,8 +79,8 @@ fun main() {
     val truck = Truck()
 
     car1.loadPassengers(3)
-    car2.loadPassengers(3)
-
+    car2.loadPassengers(2)
+    truck.loadPassengers(1)
     truck.loadPassengers(2)
 
     car1.move()
@@ -116,8 +88,7 @@ fun main() {
     truck.move()
 
     car1.unloadPassengers(3)
-    car2.unloadPassengers(3)
-
-    truck.unloadPassengers(2)
-
+    car2.unloadPassengers(2)
+    truck.unloadPassengers(1)
+    truck.unloadCargo(2)
 }
