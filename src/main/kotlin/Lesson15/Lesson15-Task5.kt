@@ -9,17 +9,13 @@ interface PassengerTransport {
     var currentPassengers: Int
 
     fun loadPassengers(count: Int) {
-        val before = currentPassengers
         currentPassengers = (currentPassengers + count).coerceAtMost(maxPassengers)
-        val loaded = currentPassengers - before
-        println("${this::class.simpleName}: loaded $loaded passenger(s) (current=$currentPassengers/$maxPassengers)")
+        println("Passengers loaded, current = $currentPassengers / $maxPassengers")
     }
 
     fun unloadPassengers(count: Int) {
-        val before = currentPassengers
         currentPassengers = (currentPassengers - count).coerceAtLeast(0)
-        val unloaded = before - currentPassengers
-        println("${this::class.simpleName}: unloaded passenger(s) (current=$currentPassengers/$maxPassengers/$unloaded)")
+        println("Passengers unloaded, current = $currentPassengers / $maxPassengers")
     }
 }
 
@@ -28,17 +24,13 @@ interface CargoTransport {
     var currentCargoTons: Int
 
     fun loadCargo(tons: Int) {
-        val before = currentCargoTons
-        currentCargoTons = (currentCargoTons + tons).coerceAtMost(maxCargoTons)
-        val loaded = currentCargoTons - before
-        println("${this::class.simpleName}: loaded $loaded ton(s) (current = $currentCargoTons/$maxCargoTons)")
+        currentCargoTons = (currentCargoTons + tons).coerceAtLeast(maxCargoTons)
+        println("Cargo, loaded, current = $currentCargoTons / $maxCargoTons tons")
     }
 
     fun unloadCargo(tons: Int) {
-        val before = currentCargoTons
         currentCargoTons = (currentCargoTons - tons).coerceAtLeast(0)
-        val unloaded = before - currentCargoTons
-        println("${this::class.simpleName}: unloaded $unloaded ton(s) (current=$currentCargoTons/$maxCargoTons/$unloaded)")
+        println("Cargo, unloaded, current = $currentCargoTons / $maxCargoTons tons")
     }
 }
 
@@ -82,6 +74,7 @@ fun main() {
     car2.loadPassengers(2)
     truck.loadPassengers(1)
     truck.loadPassengers(2)
+    truck.loadCargo(2)
 
     car1.move()
     car2.move()
