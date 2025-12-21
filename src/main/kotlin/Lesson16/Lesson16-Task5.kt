@@ -3,8 +3,10 @@ package org.example.Lesson16
 class Player(
     val name: String,
     private var health: Int,
-    var attackPower: Int
-) {
+    var attackPower: Int,
+    val maxHealth: Int,
+
+    ) {
     fun takeDamage(damage: Int) {
         if (health <= 0) {
             println("$name is already dead. Damage ignored.")
@@ -25,7 +27,7 @@ class Player(
             return
         }
 
-        health += amount
+        health = (health + amount).coerceAtMost(maxHealth)
         println("$name heales $amount HP. Health = $health")
     }
 
@@ -40,6 +42,7 @@ fun main() {
         name = "Warrior",
         health = 50,
         attackPower = 10,
+        maxHealth = 100,
     )
 
     player.takeDamage(20)
