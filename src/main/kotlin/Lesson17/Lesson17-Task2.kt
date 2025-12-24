@@ -5,10 +5,7 @@ class Ship(
     val averageSpeed: Int,
     val homePort: String
 ) {
-    private var _name: String = name
-
-    var name: String
-        get() = _name
+    var name: String = name
         set(value) {
             println("Warning: ship name cannot be changed (attempt: '$value')")
         }
