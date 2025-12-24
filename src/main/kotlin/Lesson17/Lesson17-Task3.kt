@@ -5,26 +5,11 @@ class Folder(
     filesCount: Int,
     val isSecret: Boolean,
 ) {
-    private val _name: String = name
-    private val _filesCount: Int = filesCount
+    val name: String = name
+        get() = if (isSecret) "Hidden folder" else field
 
-    val name: String
-        get() {
-            return if (isSecret) {
-                "Hidden folder"
-            } else {
-                _name
-            }
-        }
-
-    val filesCount: Int
-        get() {
-            return if (isSecret) {
-                0
-            } else {
-                _filesCount
-            }
-        }
+    val files: Int = filesCount
+        get() = if (isSecret) 0 else field
 }
 
 fun main() {
@@ -35,5 +20,5 @@ fun main() {
     )
 
     println("Name: ${secretFolder.name}")
-    println("Files: ${secretFolder.filesCount}")
+    println("Files: ${secretFolder.files}")
 }
