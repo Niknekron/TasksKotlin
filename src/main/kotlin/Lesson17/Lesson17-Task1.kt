@@ -4,20 +4,13 @@ class QuizItem(
     questionText: String,
     answerText: String,
 ) {
-    private val _question: String = questionText
-    private var _answer: String = answerText
+    val question: String = questionText
+        get() = field
 
-    val question: String
-        get() {
-            return _question
-        }
-
-    var answer: String
-        get() {
-            return _answer
-        }
+    var answer: String = answerText
+        get() = field
         set(value) {
-            _answer = value
+            field = value
         }
 }
 
