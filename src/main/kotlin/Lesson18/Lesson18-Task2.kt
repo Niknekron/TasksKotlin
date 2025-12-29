@@ -1,7 +1,7 @@
 package org.example.Lesson18
 
 open class Dice(
-    protected val sides: Int,
+    open val sides: Int,
 ) {
     open fun roll() {
         val result = (1..sides).random()
@@ -9,15 +9,21 @@ open class Dice(
     }
 }
 
-class Dice4 : Dice(4)
-class Dice6 : Dice(6)
-class Dice8 : Dice(8)
+class Dice4 : Dice(4) {
+    override val sides: Int = 4
+}
+class Dice6 : Dice(6) {
+    override val sides: Int = 6
+}
+class Dice8 : Dice(8) {
+    override val sides: Int = 8
+}
 
 fun main() {
     val diceList: List<Dice> = listOf(
-        Dice(4),
-        Dice(6),
-        Dice(8),
+        Dice4(),
+        Dice6(),
+        Dice8(),
     )
 
     for (dice in diceList) {
