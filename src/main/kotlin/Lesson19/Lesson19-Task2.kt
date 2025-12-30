@@ -47,4 +47,8 @@ fun main() {
         name = "Gift Box",
         category = ProductCategories.OTHER
     )
+
+    product1.printInfo()
+    product2.printInfo()
+    product3.printInfo()
 }
