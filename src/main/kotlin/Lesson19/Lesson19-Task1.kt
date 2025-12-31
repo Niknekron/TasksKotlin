@@ -10,8 +10,7 @@ enum class FishType {
 fun main() {
     println("You can add the following fish to your aquarium:")
 
-    for (fish in FishType.values()) {
+    for (fish in FishType.entries) {
         println("-$fish")
     }
-
 }
