@@ -1,6 +1,6 @@
 package org.example.Lesson19
 
-enum class ProductCategories {
+enum class Category {
     CLOTHES,
     STATIONERY,
     OTHER;
@@ -17,7 +17,7 @@ enum class ProductCategories {
 class Product(
     val id: Int,
     val name: String,
-    val category: ProductCategories,
+    val category: Category,
 ) {
     fun printInfo() {
         println(
@@ -33,19 +33,19 @@ fun main() {
     val product1 = Product(
         id = 1,
         name = "T-Shirt",
-        category = ProductCategories.CLOTHES,
+        category = Category.CLOTHES,
     )
 
     val product2 = Product(
         id = 2,
         name = "Notebook",
-        category = ProductCategories.STATIONERY
+        category = Category.STATIONERY
     )
 
     val product3 = Product(
         id = 3,
         name = "Gift Box",
-        category = ProductCategories.OTHER
+        category = Category.OTHER
     )
 
     product1.printInfo()
