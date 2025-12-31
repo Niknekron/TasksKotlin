@@ -18,7 +18,7 @@ class Tank {
     fun shoot() {
         val ammo = currentAmmo
         if(ammo == null) {
-            println("Click! Tanl is not loaded.")
+            println("Click! Tank is not loaded.")
             return
         }
 
