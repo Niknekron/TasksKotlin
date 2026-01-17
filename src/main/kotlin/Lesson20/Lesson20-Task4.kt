@@ -9,13 +9,13 @@ fun main() {
         "Exit"
     )
 
-    val mappedElements = elements.map { element ->
-        "Click element $element"
+    val mappedElements: List<() -> Unit> = elements.map { element ->
+        { println("Click element $element") }
     }
 
-    mappedElements.forEachIndexed { index, value ->
+    mappedElements.forEachIndexed { index, action ->
         if (index % 2 == 0) {
-            println(value)
+            action()
         }
     }
 }
