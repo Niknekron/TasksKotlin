@@ -12,12 +12,12 @@ class Tank {
 
     fun arm(ammo: AmmoType) {
         currentAmmo = ammo
-        println("Tank armed with ${ammo.name} ammo (damage = ${ammo.damage}")
+        println("Tank armed with ${ammo.name} ammo (damage = ${ammo.damage})")
     }
 
     fun shoot() {
         val ammo = currentAmmo
-        if(ammo == null) {
+        if (ammo == null) {
             println("Click! Tank is not loaded.")
             return
         }
@@ -27,7 +27,7 @@ class Tank {
     }
 }
 
-fun main () {
+fun main() {
     val tank = Tank()
 
     tank.shoot()
