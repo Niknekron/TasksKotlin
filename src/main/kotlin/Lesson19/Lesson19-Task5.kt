@@ -18,30 +18,40 @@ fun printInstruction() {
     println()
 }
 
-fun readPerson(): Person {
-    val input = readLine() ?: ""
-    val parts = input.split(" ")
+fun readPerson(index: Int): Person {
+    while (true) {
+        println("Enter perspn ${index + 1}")
 
-    val name = parts[0]
-    val gender = Gender.valueOf(parts[1].uppercase())
+        val input = readln().trim()
 
-    return Person(name, gender)
-}
+        val parts = input.split(Regex("\\s+"))
 
-fun main() {
-    printInstruction()
+        if (parts.size < 2) {
+            println("Error: enter both name and gender. Example: Pavel MALE")
+            continue
+        }
 
-    val people = mutableListOf<Person>()
-
-    repeat(5) {
-        println("Enter person ${it + 1}")
-        val person = readPerson()
-        people.add(person)
+        val name = parts[0]
+        val genderInput = parts[1].uppercase()
+        val gender = Gender.entries.find { it.name == genderInput }
+        if (gender == null) {
+            println("Error: unknown gender '$genderInput. Available gender: MALE, FEMALE")
+            continue
+        }
+        return Person(name, gender)
     }
-    println()
-    println("People list:")
 
-    for (person in people) {
-        println("${person.name} - ${person.gender}")
+    fun main() {
+        printInstruction()
+
+        val people: List<Person> = List(5) { index ->
+            readPerson(index)
+        }
+        println()
+        println("People list:")
+
+        for (person in people) {
+            println("${person.name} - ${person.gender}")
+        }
     }
 }
