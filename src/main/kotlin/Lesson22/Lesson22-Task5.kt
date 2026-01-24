@@ -15,7 +15,10 @@ fun main() {
         distanceFromEarth = 4.38,
     )
 
-    val (name, description, dateTime, distance) = alphaCentauri
+    val name = alphaCentauri.component1()
+    val description = alphaCentauri.component2()
+    val dateTime = alphaCentauri.component3()
+    val distance = alphaCentauri.component4()
 
     println("Place/Event: $name")
     println("Description: $description")
