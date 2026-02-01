@@ -1,31 +1,30 @@
 package org.example.Lesson22
 
-//Обычный класс - без переопределения toString()
-class RegularBook2(
+class SimpleBook(
     val title: String,
     val author: String,
 )
 
-//data class - Kotlin автоматически генерирует toString()
-data class DataBook2(
+data class InfoBook(
     val title: String,
     val author: String,
 )
 
 fun main() {
-    val regularBook2 = RegularBook2(
-        title = "1984",
-        author = "George Orwell",
+    val simpleBook = SimpleBook(
+        title = "Brave New World",
+        author = "Aldous Huxley",
     )
+    // Для обычного класса используется toString() из Any,
+    // поэтому выводится имя класса и hash-код объекта
 
-    val dataBook2 = DataBook2(
-        title = "Two captains",
-        author = "Veneamin Kaverin"
+    val infoBook = InfoBook(
+        title = "Brave New World",
+        author = "Aldous Huxley",
     )
-    // Для обычного класса используется стандартный toString() из Any,
-    // который выводит имя класса и хеш объекта в памяти.
-    println("RegularBook2 output: ${regularBook2}")
     // Для data class Kotlin автоматически генерирует toString(),
-    // который выводит значения всех свойств primary constructor.
-    println("DataBook2 output: ${dataBook2}")
+    // который выводит имя класса и значения всех свойств
+
+    println(simpleBook)
+    println(infoBook)
 }
